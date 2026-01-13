@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulau Halmahera</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #024059;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .slides img {
+      width: 100%;
+      display: none;
+      border-radius: 10px;
+    }
+
+    .slides img.active {
+      display: block;
+    }
+
+    .caption {
+      margin-top: 15px;
+      font-style: italic;
+      color: #333;
+      font-size: 16px;
+    }
+
+    .description {
+      margin-top: 10px;
+      color: #555;
+      text-align: justify;
+      padding: 0 10px;
+      font-size: 15px;
+    }
+
+    .slider-buttons {
+      margin-top: 15px;
+    }
+
+    .slider-buttons button {
+      background-color: #024059;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin: 0 5px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .slider-buttons button:hover {
+      background-color: #03688a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #024059;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Selamat Datang di Pulau Halmahera</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="konten.html">Konten</a>
+      <a href="profil.html">Profil</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Keindahan Alam Pulau Halmahera</h2>
+
+    <div class="slider">
+      <div class="slides">
+        <img src="pantai halmahera.jpg" class="active" alt="Pantai Halmahera">
+        <img src="hutan halmahera.jpg" alt="Hutan Halmahera">
+        <img src="trumbukarang halamahera.png" alt="Terumbu Karang Halmahera">
+        <img src="keindahan halmahera.jpg" alt="Pemandangan Halmahera">
+      </div>
+      <div class="slider-buttons">
+        <button id="prev">&#10094;</button>
+        <button id="next">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Caption dan deskripsi akan berubah sesuai gambar -->
+    <div class="caption">Pantai Halmahera dengan pasir putih dan laut jernih</div>
+    <div class="description">
+      Pantai-pantai di Halmahera terkenal dengan keindahan air laut biru kehijauan dan pasir putih lembutnya. Banyak wisatawan datang untuk berenang, berjemur, atau menikmati matahari terbenam yang menakjubkan.
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Pulau Halmahera
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slides img');
+    const caption = document.querySelector('.caption');
+    const description = document.querySelector('.description');
+    let currentIndex = 0;
+
+    const captions = [
+      "Pantai Halmahera dengan pasir putih dan laut jernih",
+      "Hutan tropis yang lebat dan masih alami",
+      "Perairan kaya terumbu karang, cocok untuk snorkeling dan diving",
+      "Keindahan alam dan budaya lokal Halmahera yang menawan"
+    ];
+
+    const descriptions = [
+  "Pantai-pantai di Halmahera terkenal dengan keindahan air laut biru kehijauan dan pasir putih lembutnya. Banyak wisatawan datang untuk berenang, berjemur, atau menikmati matahari terbenam yang menakjubkan.",
+  "Pulau Halmahera memiliki hutan hujan tropis yang menjadi rumah bagi berbagai flora dan fauna endemik. Keasrian alamnya membuat kawasan ini menjadi paru-paru hijau Maluku Utara.",
+  "Di perairan Halmahera, terbentang hamparan terumbu karang yang tumbuh subur di dasar laut. Di antara jernihnya air dan hembusan arus yang tenang, karang-karang ini menjadi tempat hidup bagi beragam biota laut. Keindahannya bukan hanya memanjakan mata, tapi juga menjadi tanda betapa kayanya alam bawah laut Halmahera yang masih terjaga.",
+  "Gunung megah di Pulau Halmahera yang berdiri kokoh di tepi laut. Pemandangan ini menggambarkan perpaduan antara kekuatan alam dan ketenangan laut, menjadi daya tarik utama bagi para wisatawan dan pendaki."
+];
+
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      caption.textContent = captions[index];
+      description.textContent = descriptions[index];
+    }
+
+    document.getElementById('next').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      showSlide(currentIndex);
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      showSlide(currentIndex);
+    });
+
+
+  </script>
+</body>
+</html>
